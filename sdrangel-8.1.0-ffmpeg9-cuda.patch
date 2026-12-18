@@ -1,0 +1,26 @@
+FFmpeg 9 puts CUarray and CUDA_ARRAY3D_DESCRIPTOR in the CUDA frames
+context. The player stubs the driver types so it can read the device
+context without the CUDA SDK. Declare the types that header now uses.
+
+diff -Naur a/sdrgui/dtv/dtvvideoplayer.cpp b/sdrgui/dtv/dtvvideoplayer.cpp
+--- a/sdrgui/dtv/dtvvideoplayer.cpp	2026-11-08 17:27:31.000000000 +0100
++++ b/sdrgui/dtv/dtvvideoplayer.cpp	2026-12-18 03:23:22.952471485 +0100
+@@ -56,6 +56,18 @@
+ #define CUDA_VERSION 11000
+ typedef struct CUctx_st *CUcontext;
+ typedef struct CUstream_st *CUstream;
++// Newer FFmpeg also has CUDA arrays in its frames context
++typedef struct CUarray_st *CUarray;
++typedef enum CUarray_format_enum { CU_AD_FORMAT_UNSIGNED_INT8 = 0x01 } CUarray_format;
++typedef struct CUDA_ARRAY3D_DESCRIPTOR_st
++{
++    size_t Width;
++    size_t Height;
++    size_t Depth;
++    CUarray_format Format;
++    unsigned int NumChannels;
++    unsigned int Flags;
++} CUDA_ARRAY3D_DESCRIPTOR;
+ #endif
+ #include <libavutil/hwcontext_cuda.h>
+ #include <libavutil/imgutils.h>

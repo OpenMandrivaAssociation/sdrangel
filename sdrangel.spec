@@ -16,6 +16,8 @@ License:	GPL-3.0-or-later
 Group:		Productivity/Hamradio/Other
 URL:		https://github.com/f4exb/sdrangel
 Source0:	https://github.com/f4exb/sdrangel/archive/v%{version}/%{name}-%{version}.tar.gz
+# FFmpeg 9's CUDA frames context needs CUarray. Cooker has no CUDA SDK.
+Patch0:		sdrangel-8.1.0-ffmpeg9-cuda.patch
 
 #BuildRequires:	airspyone_host-devel
 BuildRequires:	appstream-util
